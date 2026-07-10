@@ -22,10 +22,10 @@ export default function OpportunityCard({ opportunity }: { opportunity: Opportun
 
     return (
         <Link href={`/opportunities/${opportunity.id}`} className="group">
-            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 h-full flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 h-full flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300 card-hover">
                 <div className="flex justify-between items-start mb-4">
                     <div>
-                        <span className="text-xs font-medium px-3 py-1 bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 rounded-full">
+                        <span className="text-xs font-medium px-3 py-1 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-400 rounded-full">
                             {opportunity.category}
                         </span>
                     </div>
@@ -34,7 +34,7 @@ export default function OpportunityCard({ opportunity }: { opportunity: Opportun
                     </button>
                 </div>
 
-                <h3 className="font-semibold text-xl mb-2 line-clamp-2 group-hover:text-emerald-600 transition-colors">
+                <h3 className="font-semibold text-xl mb-2 line-clamp-2 text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                     {opportunity.title}
                 </h3>
 
@@ -55,7 +55,7 @@ export default function OpportunityCard({ opportunity }: { opportunity: Opportun
                 <div className="mt-auto pt-4 border-t border-zinc-100 dark:border-zinc-800">
                     <div className="flex flex-wrap gap-2">
                         {opportunity.tags.slice(0, 3).map(tag => (
-                            <span key={tag} className="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-3 py-1 rounded-full">
+                            <span key={tag} className="text-[10px] bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 px-3 py-1 rounded-full">
                                 {tag}
                             </span>
                         ))}
